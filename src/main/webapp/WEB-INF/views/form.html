@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Them nhan su</h2>
+<form th:action="@{/employee/save}" method="post"
+      enctype="multipart/form-data"
+      th:object="${employee}" >
+
+    <div>
+        <label>ID</label>
+        <br>
+        <input type="text" th:field="*{id}" th:value="${employee.id}">
+    </div>
+
+    <div>
+        <label>Ho va ten</label>
+        <br>
+        <input type="text" th:field="*{fullName}" placeholder="Ten">
+        <p th:errors="*{fullName}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Vi tri</label>
+        <br>
+        <input type="text" th:field="*{position}" placeholder="Vi tri">
+        <p th:errors="*{position}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Luong</label>
+        <br>
+        <input type="text" th:field="*{salary}" placeholder="Luong">
+        <p th:errors="*{salary}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Anh dai dien</label>
+        <br>
+        <input type="file" name="file" th:field="*{avatar}" placeholder="Anh dai dien">
+        <p th:errors="*{avatar}" style="color:red"></p>
+    </div>
+
+    <button type="submit">Luu</button>
+</form>
+</body>
+</html>

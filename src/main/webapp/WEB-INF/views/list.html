@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Danh sach nhan su</h2>
+<form method="get" th:action="${'/employee'}">
+    <input type="text" name="keyword" placeholder="Tim kiem..." th:value="${keyword}"/>
+
+    <button type="submit">Tim kiem</button>
+    <a th:href="@{/employee/add}">Them moi</a>
+</form>
+
+<table border="1" cellpadding="10" cellspacing="0">
+    <tr>
+        <th>STT</th>
+        <th>Ten</th>
+        <th>Vi tri</th>
+        <th>Luong</th>
+        <th>Anh</th>
+        <th>Hanh dong</th>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(list)}">
+        <td colspan="5">Hien chua co nhan su nao</td>
+    </tr>
+
+    <tr th:each="e : ${list}">
+        <td th:text="${e.id}"></td>
+        <td th:text="${e.fullName}"></td>
+        <td th:text="${e.position}"></td>
+        <td th:text="${e.salary}"></td>
+        <td>
+            <img th:src="${e.avatar != null} ? @{'/uploads/' + ${e.avatar}} : '/avatar-default.png'" width="80">
+        </td>
+
+        <td>
+            <a th:href="@{/employee/edit/{id}(id=${e.id})}">Sua</a>
+            <a th:href="@{/employee/delete/{id}(id=${e.id})}"
+               onclick="return confirm('Ban co muon xoa nhan su nay?')">Xoa</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
